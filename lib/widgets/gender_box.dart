@@ -2,16 +2,20 @@ import 'package:flutter/material.dart';
 class GenderBox extends StatelessWidget {
   final String title;
    final IconData icon;
-  const GenderBox({super.key,required this.title,required this.icon});
-
+   final Function()?onTap;
+  final Color? color;
+  const GenderBox({super.key,required this.title,required this.icon,
+    required this.onTap,required this.color});
   @override
   Widget build(BuildContext context) {
     return Expanded(
+      child:InkWell(
+        onTap:onTap,
       child:Container(
         padding: EdgeInsets.all(24),
         decoration: BoxDecoration(
-            color: Color(0xff333244),
-            borderRadius: BorderRadius.circular(12)
+            borderRadius: BorderRadius.circular(12),
+            color:color,
         ),
         child:Column(
           children:[
@@ -20,6 +24,7 @@ class GenderBox extends StatelessWidget {
           ],
         ),
       ),
+      )
     );
   }
 
